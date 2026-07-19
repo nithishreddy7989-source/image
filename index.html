@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aura Gallery - A premium, interactive fine art and photography gallery featuring category filtering, responsive grid layouts, and an immersive lightbox view.">
+    <title>AURA // Immersive Fine Art & Photography Gallery</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-bg"></div>
+    <div class="glow-orb" id="orb-1"></div>
+    <div class="glow-orb" id="orb-2"></div>
+
+    <header class="gallery-header">
+        <div class="container">
+            <div class="brand">
+                <span class="brand-subtitle">CURATED EXHIBITION</span>
+                <h1 class="brand-title">AURA GALLERY</h1>
+                <div class="brand-divider"></div>
+                <p class="brand-description">
+                    Explore a visual sanctuary of fine art and photography. Immerse yourself in high-resolution captures of nature, architectural forms, abstract concepts, and dramatic portraits.
+                </p>
+            </div>
+            
+            <!-- Category Filters -->
+            <nav class="filter-nav" aria-label="Gallery category filters">
+                <button class="filter-btn active" data-filter="all" id="filter-all">
+                    <span class="btn-text">All Exhibition</span>
+                </button>
+                <button class="filter-btn" data-filter="nature" id="filter-nature">
+                    <span class="btn-text">Nature</span>
+                </button>
+                <button class="filter-btn" data-filter="architecture" id="filter-architecture">
+                    <span class="btn-text">Architecture</span>
+                </button>
+                <button class="filter-btn" data-filter="abstract" id="filter-abstract">
+                    <span class="btn-text">Abstract</span>
+                </button>
+                <button class="filter-btn" data-filter="portrait" id="filter-portrait">
+                    <span class="btn-text">Portrait</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="gallery-main">
+        <div class="container">
+            <!-- Gallery Grid -->
+            <div class="gallery-grid" id="gallery-grid" role="region" aria-label="Image gallery grid">
+                <!-- Dynamically populated by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <footer class="gallery-footer">
+        <div class="container">
+            <p>&copy; 2026 Aura Gallery. Designed for premium visual experiences.</p>
+        </div>
+    </footer>
+
+    <!-- Immersive Lightbox Modal -->
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" tabindex="-1">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+            </svg>
+        </button>
+        
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+            </svg>
+        </button>
+        
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+                <path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+            </svg>
+        </button>
+
+        <div class="lightbox-content" id="lightbox-content">
+            <div class="lightbox-media-container">
+                <img class="lightbox-img" id="lightbox-img" src="" alt="">
+                <div class="lightbox-loader" id="lightbox-loader"></div>
+            </div>
+            
+            <div class="lightbox-details">
+                <div class="lightbox-meta">
+                    <span class="lightbox-category" id="lightbox-category">Category</span>
+                    <span class="lightbox-author" id="lightbox-author">by Photographer</span>
+                </div>
+                <h2 class="lightbox-title" id="lightbox-title">Artwork Title</h2>
+                <p class="lightbox-description" id="lightbox-description">Artwork details and commentary will appear here, describing the artistic intention and photographic composition.</p>
+                <div class="lightbox-counter" id="lightbox-counter">1 / 8</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
